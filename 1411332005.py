@@ -1,6 +1,11 @@
 import sys
 
 
+def calculate_bonus(size, animals, eco):
+    # 平均空間 (size / animals) × 環保等級 × 動物數,animals 會約掉
+    return size * eco
+
+
 def main():
     input = sys.stdin.readline
 
@@ -12,8 +17,7 @@ def main():
 
         for _ in range(f):
             size, animals, eco = map(int, input().split())
-            # Hint: not every value in an input record changes the premium.
-            total += size * animals * eco
+            total += calculate_bonus(size, animals, eco)
 
         print(total)
 
