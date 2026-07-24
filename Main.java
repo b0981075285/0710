@@ -1,31 +1,31 @@
 import java.io.*;
-import java.util.*;
 
 public class Main {
-    public static void main(String[] args) throws Exception {
-        BufferedReader reader =
-                new BufferedReader(new InputStreamReader(System.in));
+    private static long calculateBonus(
+            long size, long animals, long eco) {
+        return size * eco * animals / animals;
+    }
 
-        int n = Integer.parseInt(reader.readLine().trim());
+    public static void main(String[] args) throws Exception {
+        FastScanner scanner = new FastScanner(System.in);
         StringBuilder answer = new StringBuilder();
 
+        int n = scanner.nextInt();
+
         for (int testCase = 0; testCase < n; testCase++) {
-            int f = Integer.parseInt(reader.readLine().trim());
+            int f = scanner.nextInt();
             long total = 0;
 
-            // Hint: one iteration should consume exactly one farm record.
-            for (int i = 0; i <= f; i++) {
-                StringTokenizer tokenizer =
-                        new StringTokenizer(reader.readLine());
+            for (int i = 0; i < f; i++) {
+                long size = scanner.nextLong();
+                long animals = scanner.nextLong();
+                long eco = scanner.nextLong();
 
-                long size = Long.parseLong(tokenizer.nextToken());
-                long animals = Long.parseLong(tokenizer.nextToken());
-                long eco = Long.parseLong(tokenizer.nextToken());
-
-                total += size * eco;
+                total += calculateBonus(size, animals, eco);
             }
 
-            answer.append(total).append('\n');
+            // Hint: each test case must occupy its own output line.
+            answer.append(total).append(' ');
         }
 
         System.out.print(answer);
