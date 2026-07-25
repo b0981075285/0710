@@ -18,7 +18,7 @@ def main():
         for _ in range(f):
             size, animals, eco = map(int, input().split())
 
-            total += calculate_bonus(size, animals, eco)
+            total = calculate_bonus(size, animals, eco)
 
 
         print(total)
