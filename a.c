@@ -7,19 +7,22 @@ int main(void) {
 
     for (int testCase = 0; testCase < n; testCase++) {
         int f;
-        long long total = 0;
+        long long  total = 0;
 
         scanf("%d", &f);
 
         for (int i = 0; i < f; i++) {
-            long long size;
-            long long animals;
-            long long eco;
+            double  size;
+            long long  animals;
+            long long  eco;
 
             /* Hint: input field widths must agree with storage widths. */
-            scanf("%d %d %d", &size, &animals, &eco);
+            scanf("%lf %lld %lld", &size, &animals, &eco);
+            size=size/(double)animals;//計算途中會產生小數點，將size變數改用double處理ㄡ
 
-            total += size * eco;
+            
+            total += (double)size * (double)eco * (double)animals;
+            
         }
 
         printf("%lld\n", total);
