@@ -3,7 +3,6 @@ import sys
 
 def main():
     input = sys.stdin.readline
-
     n = int(input())
 
     for _ in range(n):
@@ -12,10 +11,10 @@ def main():
 
         for _ in range(f):
             size, animals, eco = map(int, input().split())
-            # Hint: not every value in an input record changes the premium.
-            total += size * animals * eco
+            # 提示：數學約分後公式為 size * eco
+            total += size * eco
 
-        print(total)
+        print(total)  # 每算完一組農夫，就印出該組的 total
 
 
 if __name__ == "__main__":
