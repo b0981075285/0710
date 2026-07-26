@@ -1,73 +1,31 @@
 import java.io.*;
+import java.util.*;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        FastScanner scanner = new FastScanner(System.in);
+        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+
+        int n = Integer.parseInt(reader.readLine().trim());
         StringBuilder answer = new StringBuilder();
 
-        int n = scanner.nextInt();
-
         for (int testCase = 0; testCase < n; testCase++) {
-            int f = scanner.nextInt();
+            int f = Integer.parseInt(reader.readLine().trim());
             long total = 0;
 
-            for (int i = 0; i < f; i++) {
-                long size = scanner.nextLong();
-                long animals = scanner.nextLong();
-                long eco = scanner.nextLong();
+            // Hint: one iteration should consume exactly one farm record.
+            for (int i = 0; i <= f; i++) {
+                StringTokenizer tokenizer = new StringTokenizer(reader.readLine());
+
+                long size = Long.parseLong(tokenizer.nextToken());
+                long animals = Long.parseLong(tokenizer.nextToken());
+                long eco = Long.parseLong(tokenizer.nextToken());
 
                 total += size * eco;
             }
 
-            // 正確格式：每組結果換行（選 HEAD 的 '\n'）
             answer.append(total).append('\n');
         }
 
         System.out.print(answer);
-    }
-
-    private static class FastScanner {
-        private final InputStream input;
-        private final byte[] buffer = new byte[1 << 16];
-        private int position = 0;
-        private int length = 0;
-
-        FastScanner(InputStream input) {
-            this.input = input;
-        }
-
-        private int read() throws IOException {
-            if (position >= length) {
-                length = input.read(buffer);
-                position = 0;
-
-                if (length == -1) {
-                    return -1;
-                }
-            }
-
-            return buffer[position++];
-        }
-
-        long nextLong() throws IOException {
-            int ch;
-
-            do {
-                ch = read();
-            } while (ch <= ' ' && ch != -1);
-
-            long value = 0;
-
-            while (ch > ' ') {
-                value = value * 10 + (ch - '0');
-                ch = read();
-            }
-
-            return value;
-        }
-
-        int nextInt() throws IOException {
-            return (int) nextLong();
-        }
     }
 }
