@@ -1,25 +1,33 @@
 #include <stdio.h>
 
+long long calculateBonus(
+    long long size,
+    long long animals,
+    long long eco
+) {
+    return size * eco * animals / animals;
+}
+
 int main(void) {
     int n;
 
     scanf("%d", &n);
 
-    for (int testCase = 0; testCase < n; testCase++) {
+    while (n--) {
         int f;
         long long total = 0;
 
         scanf("%d", &f);
 
-        for (int i = 0; i < f; i++) {
+        while (f--) {
             long long size;
             long long animals;
             long long eco;
 
-            /* Hint: input field widths must agree with storage widths. */
-            scanf("%d %d %d", &size, &animals, &eco);
+            scanf("%lld %lld %lld", &size, &animals, &eco);
 
-            total += size * eco;
+            /* Hint: also test a case containing more than one farm. */
+            total = calculateBonus(size, animals, eco);
         }
 
         printf("%lld\n", total);
