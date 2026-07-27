@@ -14,7 +14,7 @@ def main():
             size, animals, eco = map(int, input().split())
             # Hint: not every value in an input record changes the premium.
             total += size * animals * eco
-
+#錯誤
         print(total)
 
 
