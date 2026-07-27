@@ -1,4 +1,4 @@
-#include <stdio.h>
+
 
 long long calculateBonus(
     long long size,
