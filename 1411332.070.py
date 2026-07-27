@@ -13,9 +13,9 @@ def main():
         for _ in range(f):
             size, animals, eco = map(int, input().split())
             # Hint: not every value in an input record changes the premium.
-            total += size * animals * eco
+            total += (size / animals) * eco * animals
 
-        print(total)
+        print(int(total))
 
 
 if __name__ == "__main__":
