@@ -1,9 +1,12 @@
 import sys
 
 
-def main():
-    input = sys.stdin.readline
+def calculate_bonus(size, animals, eco):
+    # Hint: 順序問題
+    return int((size / animals) * eco * animals)
 
+
+def main():
     n = int(input())
 
     for _ in range(n):
@@ -12,8 +15,7 @@ def main():
 
         for _ in range(f):
             size, animals, eco = map(int, input().split())
-            # Hint: not every value in an input record changes the premium.
-            total += size * animals * eco
+            total += calculate_bonus(size, animals, eco)
 
         print(total)
 
